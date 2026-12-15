@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>SUNSPLIT — Daylight Mirror Spot-the-Difference</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Desktop Top HUD -->
+    <header class="hud-top" aria-label="Game status and controls">
+      <div class="brand-block">
+        <div class="brand-row">
+          <span class="brand-logo">SUNSPLIT</span>
+          <span class="brand-tag">6 DISTRICTS · 120 DIFFS</span>
+        </div>
+        <div id="district-label" class="district-label">DISTRICT 1/6 · MORNING MARKET</div>
+        <div id="scene-label" class="scene-label">Scene 1/12: Sunlit Plaza</div>
+      </div>
+
+      <div class="hero-counter" aria-label="Differences remaining">
+        <div id="left-count" class="left-count">8 LEFT</div>
+        <div id="found-ratio" class="found-ratio">0/8 FOUND</div>
+      </div>
+
+      <div class="hud-metrics">
+        <div id="timer-box" class="metric-card timer-card">
+          <div class="metric-top">
+            <span class="metric-lbl">TIME</span>
+            <span id="timer-value" class="timer-value">2:00</span>
+          </div>
+          <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
+        </div>
+
+        <div id="streak-box" class="metric-card streak-card">
+          <span class="metric-lbl">STREAK</span>
+          <div class="streak-row">
+            <span class="flame" aria-hidden="true">🔥</span>
+            <span id="streak-value" class="streak-value">x1</span>
+          </div>
+        </div>
+
+        <div class="metric-card score-card">
+          <span class="metric-lbl">SCORE</span>
+          <span id="score-value" class="score-value">0</span>
+        </div>
+
+        <button id="hint-btn" type="button" class="hint-btn" title="Highlight a difference (H)">
+          <span class="hint-icon" aria-hidden="true">☀</span>
+          <span class="hint-text">HINT <strong id="hint-count">3</strong></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Phone Portrait Compact Top Bar -->
+    <header class="phone-top" aria-label="Mobile scene status">
+      <div class="phone-top-row">
+        <span class="phone-logo">SUNSPLIT</span>
+        <span id="phone-district" class="phone-district">D1/6 · Morning Market</span>
+        <span id="phone-timer" class="phone-timer">2:00</span>
+      </div>
+      <div class="phone-timer-track"><div id="phone-timer-fill" class="phone-timer-fill"></div></div>
+    </header>
+
+    <!-- Main Dual-Panel Sunlit Playfield -->
+    <main class="stage-wrap">
+      <canvas id="stage" aria-label="SUNSPLIT dual panel spot-the-difference board"></canvas>
+    </main>
+
+    <!-- Desktop Bottom District & Controls Strip -->
+    <footer class="hud-bottom">
+      <div class="district-nav">
+        <span id="district-progress-chip" class="progress-chip">DISTRICT 1/6 · SCENE 1/12</span>
+        <div id="district-strip" class="district-strip" aria-label="6 Districts progress"></div>
+      </div>
+      <div class="key-legend">ARROWS + ENTER: MAGNIFIER · TAB: SWITCH PANEL · H: HINT · R: RESTART · M: MUTE</div>
+      <div class="bottom-actions">
+        <button id="map-btn" type="button" class="mini-btn">MAP</button>
+        <button id="restart-btn" type="button" class="mini-btn">RESTART [R]</button>
+        <button id="mute-btn" type="button" class="mini-btn">SOUND ON [M]</button>
+      </div>
+    </footer>
+
+    <!-- Phone Portrait Giant Bottom HUD -->
+    <footer class="phone-bottom" aria-label="Mobile game controls">
+      <div class="phone-hero">
+        <div id="phone-left-count" class="phone-left-count">8 LEFT</div>
+        <div id="phone-found-sub" class="phone-found-sub">4/12 FOUND</div>
+      </div>
+      <div class="phone-chips">
+        <button id="phone-hint-btn" type="button" class="phone-chip chip-hint">☀ HINT <strong id="phone-hint-val">3</strong></button>
+        <div id="phone-streak-chip" class="phone-chip chip-streak">🔥 x1</div>
+        <div id="phone-score-val" class="phone-chip chip-score">0 PTS</div>
+        <button id="phone-map-btn" type="button" class="phone-chip chip-map">MAP 6D</button>
+      </div>
+    </footer>
+
+    <!-- District Map / Level Clear / Time Up Modal -->
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h2 id="modal-title" class="modal-title">SUNSPLIT</h2>
+        <p id="modal-subtitle" class="modal-subtitle"></p>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-actions" class="modal-actions"></div>
+      </div>
+    </div>
+
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
